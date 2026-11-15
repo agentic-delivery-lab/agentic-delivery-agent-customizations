@@ -28,6 +28,8 @@
 
 ### Fixed
 
+- Accept dot-prefixed native repository names in the bound source-Issue validator while rejecting dot-path aliases and retaining native identity and Issue checks. This prepares validator 0.2.1; independent impact review, release acceptance and consumer adoption remain pending.
+
 - Correct all four canonical skills to begin with their existing YAML
   frontmatter, moving only the Primitive metadata comment below it. Stock
   Codex discovery previously omitted the leading-comment layout. Catalog

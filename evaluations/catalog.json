@@ -2,7 +2,7 @@
   "$schema": "./contracts/evaluation-catalog.schema.json",
   "schemaVersion": 1,
   "id": "offline-evaluation-catalog",
-  "version": "0.7.3",
+  "version": "0.7.4",
   "repository": "agentic-delivery-lab/agentic-delivery-agent-customizations",
   "ownerIssue": "https://github.com/agentic-delivery-lab/agentic-delivery-agent-customizations/issues/3",
   "reportSchema": {
@@ -126,10 +126,10 @@
     },
     {
       "id": "candidate-source-issue-validator",
-      "version": "0.2.0",
+      "version": "0.2.1",
       "kind": "candidate",
       "path": "validators/repository-delivery/validate-source-issue.mjs",
-      "sha256": "59a9516df34b480b1f88f494e594c04acfdf0886b5edde4ef8911ef9f5340736"
+      "sha256": "3521d2b39b6f26b826bf75e2502935ee8ec8a20ef905027b2a047ab6123d4a6e"
     },
     {
       "id": "candidate-capabilities-catalog",
