@@ -139,7 +139,7 @@
         },
         {
           "id": "source-issue-validator",
-          "version": "0.2.0",
+          "version": "0.2.1",
           "scope": "implementation"
         },
         {
@@ -153,7 +153,7 @@
           "scope": "implementation"
         }
       ],
-      "rationale": "The workflow and branch and source-issue validators implement issue-linked branch identity and delivery checks. The local Linux workspace guard implements advisory ownership leases and conservative local cleanup observations; hosting authorization and installation remain caller responsibilities. The consumer-bound starter performs these checks before branch creation; its capability classification records mutation without granting execution permission. Distribution installation and CI repeat checks remain separate."
+      "rationale": "The workflow and branch and source-issue validators implement issue-linked branch identity and delivery checks. The local Linux workspace guard implements advisory ownership leases and conservative local cleanup observations; hosting authorization and installation remain caller responsibilities. The consumer-bound starter performs these checks before branch creation; its capability classification records mutation without granting execution permission. Distribution installation and CI repeat checks remain separate. The 0.2.1 source correction and updated mapping require fresh independent semantic review; earlier evidence does not cover them."
     },
     {
       "decisionId": "ADR-0008",
