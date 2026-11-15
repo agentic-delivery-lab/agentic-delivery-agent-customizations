@@ -489,6 +489,7 @@ except OSError:pass
 
     def test_shared_account_paths_are_not_silently_admitted_as_private_workspaces(self):
         pathlib.Path(self.temporary.name).chmod(0o755)
+        self.root.chmod(0o755)
         code, record = self.child('use')
         self.assertEqual((code, record.get('reason')), (3, 'UNSUPPORTED_WORKSPACE_PROFILE'))
         self.assertFalse(self.lock.exists())
