@@ -28,7 +28,7 @@
 
 ### Fixed
 
-- Accept dot-prefixed native repository names in the bound source-Issue validator while rejecting dot-path aliases and retaining native identity and Issue checks. This prepares validator 0.2.1; independent impact review, release acceptance and consumer adoption remain pending.
+- Accept dot-prefixed native repository names in the bound source-Issue validator while preserving native identity and open-Issue checks. A fresh independent impact review binds the candidate to ADR-0007; release approval and consumer adoption remain separate.
 
 - Correct all four canonical skills to begin with their existing YAML
   frontmatter, moving only the Primitive metadata comment below it. Stock

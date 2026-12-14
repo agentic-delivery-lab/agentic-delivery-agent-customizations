@@ -6,23 +6,24 @@
     "type": "independent-agent-review",
     "independentOf": "implementation-author"
   },
-  "reviewedAt": "2026-11-13T02:35:26Z",
+  "reviewedAt": "2026-12-14T23:36:38Z",
   "reviewScope": "decision-to-primitive-impact",
   "target": {
-    "primitiveCatalogSha256": "ac5433c4c913540b2292108a750f5a0e292226e2835173f1abc1854e971252bc",
-    "primitiveSourcesSha256": "3438b332ec75f4592db166bff8b6fb5f2e480d0fdd70687cab0eefb6dfac89b7",
-    "decisionSetSha256": "8dfcfc13a10a5cf7d0da48ba402fee419958805d8841d66459557a1cdb738ae2",
+    "primitiveCatalogSha256": "66623896540671af05443b7d05ad71db403e26912dc21e6fc62f4c9255989442",
+    "primitiveSourcesSha256": "5c26306c60949600b3fe89588e9bf67008f872e4821f03a8abd8514f52a0e3b9",
+    "decisionSetSha256": "02ef118ccae1fdc94f5457299f9b08f25847654591234efb68f4f046bd622b69",
     "architectureReleaseManifestCommit": "ba804c044bd7dc0a7c5568062d43a1f0d9f3141b",
     "architectureSourceCommit": "0423533176ad6239fe5d828736605b5a6360293c",
     "decisionInventorySha256": "cd5df6c97365dd469c35fb47351d70e1a0bbd5bbc3adb99e09ec930660b825cb"
   },
   "outcome": "no-blocking-mapping-findings",
-  "summary": "Fresh separate read-only reviewer /root/review_pr4 re-reviewed all 17 Primitive targets and 24 canonical decisions after the native PR review finding: 20 affected, four justified no-impact and zero provisional. Explicit untracked-file enumeration applies to both clean-main inspections; real-Git regressions cover hidden work before and during API access. Consumer binding, mutation boundaries, mappings, Architecture pins, default-deny policy and unchanged four-case evaluation remain valid. No Critical or Required findings remain; exact target hashes were independently reproduced.",
+  "summary": "Fresh independent read-only review of the exact 0.2.1 candidate compared the prior reviewed main targets with this branch. The only changed cataloged source is source-issue-validator; the only decision-map change is its ADR-0007 version and rationale. The change accepts dot-prefixed native repository names in the explicit bound identity path while retaining native ID/full_name, exact Issue number/URL/type, and open-state checks. Branch grammar and write authority do not change. No blocking mapping findings remain.",
   "limitations": [
     "This AI source/mapping review does not grant owner release acceptance, network/secret permissions, installed consumer aliases, lease integration or runtime admission.",
     "The changed consumer helper is covered by real-Git tests with a synthetic native API boundary; actual accepted-source installation and positive T10 qualification remain separate.",
     "The measured repository-delivery-validation subject remains version 0.1.0 with the same four synthetic cases; no expanded empirical or human evaluation is claimed.",
-    "The consumer-tools reference was separately reviewed at SHA-256 10f38fb16abc54938770bc852b6bae253760e0d417f252417a911df46b08c721; release source binding and full validation remain additional gates."
+    "The consumer-tools reference was separately reviewed at SHA-256 10f38fb16abc54938770bc852b6bae253760e0d417f252417a911df46b08c721; release source binding and full validation remain additional gates.",
+    "This review is bound to the exact candidate hashes below; any later cataloged source, catalog, or decision-map change requires a new independent review."
   ],
   "findings": [
     {
@@ -45,6 +46,13 @@
       "finding": "Git status.showUntrackedFiles=no can hide unfinished work from both clean-main inspections.",
       "status": "addressed",
       "resolution": "Both inspections explicitly request --untracked-files=all. Real-Git red regression reproduced unintended branch creation; all nine boundary tests passed after correction, including hidden work before API access and created during API access. Native review discussion4556791241 remains recorded."
+    },
+    {
+      "id": "IMPACT-004",
+      "severity": "P3",
+      "finding": "The dot-prefixed repository-name expansion could be mistaken for path traversal or a broader source-Issue authority.",
+      "status": "addressed",
+      "resolution": "The bound validator requires exactly two normalized repository segments, rejects dot and dot-dot aliases, verifies native repository ID and full_name, then checks the exact Issue number, URL, Issue type, and open state; the legacy interface is unchanged."
     }
   ]
 }

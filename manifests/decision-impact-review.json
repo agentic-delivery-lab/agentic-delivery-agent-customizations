@@ -6,7 +6,7 @@
   "decisionInventorySha256": "cd5df6c97365dd469c35fb47351d70e1a0bbd5bbc3adb99e09ec930660b825cb",
   "semanticReview": {
     "evidencePath": "manifests/decision-impact-review-evidence.json",
-    "evidenceSha256": "76c90d71f663b7a573f01f1e995e0345673e76d89bd59ce9d819ca2e9732d644"
+    "evidenceSha256": "95aa9f8a8bf790f0549c7bc08e92e25e03ea492e388b194db9bde759fe016cb0"
   },
   "decisions": [
     {
@@ -153,7 +153,7 @@
           "scope": "implementation"
         }
       ],
-      "rationale": "The workflow and branch and source-issue validators implement issue-linked branch identity and delivery checks. The local Linux workspace guard implements advisory ownership leases and conservative local cleanup observations; hosting authorization and installation remain caller responsibilities. The consumer-bound starter performs these checks before branch creation; its capability classification records mutation without granting execution permission. Distribution installation and CI repeat checks remain separate. The 0.2.1 source correction and updated mapping require fresh independent semantic review; earlier evidence does not cover them."
+      "rationale": "The workflow and branch and source-issue validators implement issue-linked branch identity and delivery checks. The local Linux workspace guard implements advisory ownership leases and conservative local cleanup observations; hosting authorization and installation remain caller responsibilities. The consumer-bound starter performs these checks before branch creation; its capability classification records mutation without granting execution permission. Distribution installation and CI repeat checks remain separate. The 0.2.1 correction accepts dot-prefixed native repository names in the bound source-issue check while preserving issue identity, type, and open-state semantics; its impact remains within this issue-linked branch decision."
     },
     {
       "decisionId": "ADR-0008",
