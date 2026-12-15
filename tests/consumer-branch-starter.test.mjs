@@ -25,13 +25,14 @@ async function fixture(t) {
   return { root, git };
 }
 
-function githubBoundary(root, { state = 'open', issueUrl, pullRequest = false, id = 1234 } = {}) {
+function githubBoundary(root, { state = 'open', issueUrl, pullRequest = false, id = 1234,
+  selectedIdentity = identity } = {}) {
   return async (command, args, options) => {
     if (command !== 'gh') return execute(command, args, options);
     // The ambient repository deliberately has the opposite Issue state. Only
     // network access is faked; branch mutation uses real Git and real refs.
     const selected = options.cwd === root;
-    const name = selected ? identity.name : 'example/ambient';
+    const name = selected ? selectedIdentity.name : 'example/ambient';
     const actualState = selected ? state : state === 'open' ? 'closed' : 'open';
     if (args[0] === 'repo') return { stdout: `${name}\n` };
     if (args[0] === 'issue') {
@@ -41,10 +42,10 @@ function githubBoundary(root, { state = 'open', issueUrl, pullRequest = false, i
     assert.ok(args.includes('--hostname') && args.includes('github.com'));
     assert.ok(args.includes('--method') && args.includes('GET'));
     const endpoint = args.at(-1);
-    if (endpoint === `repos/${identity.name}`) {
+    if (endpoint === `repos/${selectedIdentity.name}`) {
       return { stdout: JSON.stringify({ id, full_name: name }) };
     }
-    assert.equal(endpoint, `repos/${identity.name}/issues/2`);
+    assert.equal(endpoint, `repos/${selectedIdentity.name}/issues/2`);
     return { stdout: JSON.stringify({ number: 2, state: actualState,
       html_url: issueUrl ?? `https://github.com/${name}/issues/2`,
       ...(pullRequest ? { pull_request: {} } : {}) }) };
@@ -53,7 +54,7 @@ function githubBoundary(root, { state = 'open', issueUrl, pullRequest = false, i
 
 function request(root, options = {}) {
   return { branchType: 'feat', issueNumber: '2', summary: 'consumer-work',
-    repositoryRoot: root, repositoryIdentity: identity,
+    repositoryRoot: root, repositoryIdentity: options.selectedIdentity ?? identity,
     env: { PATH: process.env.PATH, HOME: os.homedir() },
     execFileImpl: githubBoundary(root, options) };
 }
@@ -71,6 +72,28 @@ test('an open Issue in the selected consumer creates a branch despite an ambient
   assert.equal(await startIssueBranch(request(root)), 'feat/issue-2-consumer-work');
   assert.equal((await git('branch', '--show-current')).stdout.trim(), 'feat/issue-2-consumer-work');
   assert.equal((await git('rev-parse', 'HEAD')).stdout.trim(), before);
+});
+
+test('dot-prefixed native repositories start only from their bound open Issue', async (t) => {
+  for (const name of ['agentic-delivery-lab/.github', 'agentic-delivery-lab/.github-private']) {
+    for (const scenario of ['open', 'wrong-id', 'foreign-issue']) {
+      const { root, git } = await fixture(t);
+      await git('remote', 'set-url', 'origin', `https://github.com/${name}.git`);
+      const selectedIdentity = { name, id: 1234 };
+      const options = { selectedIdentity };
+      if (scenario === 'wrong-id') options.id = 9999;
+      if (scenario === 'foreign-issue') options.issueUrl = 'https://github.com/example/other/issues/2';
+      const input = request(root, options);
+      if (scenario === 'open') {
+        assert.equal(await startIssueBranch(input), 'feat/issue-2-consumer-work');
+        assert.equal((await git('branch', '--show-current')).stdout.trim(), 'feat/issue-2-consumer-work');
+      } else {
+        await assert.rejects(startIssueBranch(input), /repository identity|source issue URL or Issue type/);
+        assert.equal((await git('branch', '--show-current')).stdout.trim(), 'main');
+        assert.equal((await git('branch', '--list', 'feat/issue-2-consumer-work')).stdout.trim(), '');
+      }
+    }
+  }
 });
 
 test('wrong native identity, foreign Issue URLs and PR numbers preserve the consumer trunk', async (t) => {

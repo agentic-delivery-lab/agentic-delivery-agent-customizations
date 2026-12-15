@@ -108,7 +108,7 @@ primitives:
     domains: [agentic-delivery-governance]
   - id: source-issue-validator
     kind: validator
-    version: 0.2.0
+    version: 0.2.1
     path: validators/repository-delivery/validate-source-issue.mjs
     enforcement: deterministic
     adrs: [ADR-0007]

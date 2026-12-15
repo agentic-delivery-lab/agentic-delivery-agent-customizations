@@ -1,9 +1,9 @@
 {
   "$schema": "../schemas/primitive-release.schema.json",
   "schemaVersion": 1,
-  "releaseId": "urn:agentic-delivery:primitive-release:0.2.0",
-  "version": "0.2.0",
-  "status": "released",
+  "releaseId": "urn:agentic-delivery:primitive-release:0.2.1",
+  "version": "0.2.1",
+  "status": "draft",
   "architecture": {
     "id": "urn:agentic-delivery:architecture:authority",
     "version": "0.1.0",
@@ -13,7 +13,7 @@
     "decisionInventoryPath": "architecture/references/decision-inventory.yml",
     "decisionInventorySha256": "cd5df6c97365dd469c35fb47351d70e1a0bbd5bbc3adb99e09ec930660b825cb"
   },
-  "sourceCommit": "82d2584357e86bb37fa7d5e1b89bb6759a2998f0",
-  "contentSha256": "f0756d16a2fdac674e61abd75f13a9a6a7fb28caaba79774483ad4969dfed28f",
+  "sourceCommit": "9515c46979cdb1e50febdcdfead06f4f83b6f08f",
+  "contentSha256": "2500453908404faf9e7a9b69dad883e37d01495367d0c5fc790ae2351c52f2af",
   "capabilityPolicyVersion": "0.1.0"
 }

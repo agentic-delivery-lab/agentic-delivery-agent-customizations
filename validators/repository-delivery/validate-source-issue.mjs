@@ -27,6 +27,13 @@ function validRepository(repository) {
   return /^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(repository);
 }
 
+function validBoundRepository(repository) {
+  if (typeof repository !== 'string') return false;
+  const parts = repository.split('/');
+  return parts.length === 2 && /^[A-Za-z0-9][A-Za-z0-9-]*$/.test(parts[0])
+    && /^[A-Za-z0-9_.-]+$/.test(parts[1]) && !['.', '..'].includes(parts[1]);
+}
+
 // Consumer profiles supply this context; Issue text cannot select a repository.
 // Keep the historical validateSourceIssue interface for existing consumers.
 export async function validateBoundSourceIssue(issueNumber, {
@@ -35,7 +42,7 @@ export async function validateBoundSourceIssue(issueNumber, {
   if (!validIssueNumber(issueNumber) || !Number.isSafeInteger(Number(issueNumber))
     || typeof repositoryRoot !== 'string' || !path.isAbsolute(repositoryRoot)
     || !repositoryIdentity || Object.keys(repositoryIdentity).sort().join(',') !== 'id,name'
-    || !/^[A-Za-z0-9][A-Za-z0-9-]*\/[A-Za-z0-9][A-Za-z0-9_.-]*$/.test(repositoryIdentity.name)
+    || !validBoundRepository(repositoryIdentity.name)
     || !Number.isSafeInteger(repositoryIdentity.id) || repositoryIdentity.id < 1) {
     throw new SourceIssueValidationError('Source issue check requires an explicit consumer root, native repository identity and positive issue number.', 2);
   }

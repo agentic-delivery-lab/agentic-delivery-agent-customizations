@@ -28,6 +28,8 @@
 
 ### Fixed
 
+- Accept dot-prefixed native repository names in the bound source-Issue validator while preserving native identity and open-Issue checks. A fresh independent impact review binds the candidate to ADR-0007; release approval and consumer adoption remain separate.
+
 - Correct all four canonical skills to begin with their existing YAML
   frontmatter, moving only the Primitive metadata comment below it. Stock
   Codex discovery previously omitted the leading-comment layout. Catalog
