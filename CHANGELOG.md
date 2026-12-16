@@ -10,6 +10,9 @@
   Git-state checks. Distribution installation, internal PR checks and managed
   lease inheritance require separate qualification; default permissions are
   unchanged.
+- Rebind draft Primitive `0.2.1` to its reachable source commit and matching
+  digest after the source branch was squash-merged. Keep the candidate in draft;
+  do not publish a release.
 
 ### Security
 
