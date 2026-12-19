@@ -10,7 +10,7 @@ The two model turns used identical prompts and input. The second additionally us
 
 ## Results and limits
 
-Both model conditions matched 2 of 4 expected field sets. The existing routing validator accepted 2 of 4 prompt-only proposals and 4 of 4 schema-constrained proposals. The constrained proposal for the historical case still selected Intake instead of Decision. The native classifier matched 0 of 4 complete expected field sets, and its behavior is recorded separately. These small, deliberately selected cases do not establish general superiority or independent semantic correctness.
+Prompt-only matched 2 of 4 expected field sets and the constrained condition matched 3 of 4. The existing routing validator accepted 2 of 4 prompt-only proposals and 4 of 4 schema-constrained proposals. The constrained proposal for the historical case still selected Intake instead of Decision. The native classifier matched 0 of 4 complete expected field sets, and its behavior is recorded separately. These small, deliberately selected cases do not establish general superiority or independent semantic correctness.
 
 The prompt-only turn used 13,449 input and 324 output tokens in 12 seconds. The constrained turn used 18,496 input and 236 output tokens in 7 seconds. These single observations include different schema overhead and CLI startup. No monetary cost or subscription allowance was measured. Discovery used 17,531 input and 255 output tokens. No tool calls were observed in the three event streams.
 

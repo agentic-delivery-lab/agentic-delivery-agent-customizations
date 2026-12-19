@@ -34,3 +34,11 @@ test('schema requires every case and excludes Parked for Architecture', async ()
   assert.deepEqual(outputSchema(pilot, Object.fromEntries(pilot.cases.map(c =>
     [c.id, schema.properties[c.id].properties.lifecycleStage.enum]))), schema);
 });
+
+test('documented exact-match counts agree with the recorded evidence', async () => {
+  const report = await read('replay-report.json');
+  const readme = await readFile(new URL('../README.md', base), 'utf8');
+  assert.equal(report.comparisons['prompt-only'].filter(r => r.exactMatch).length, 2);
+  assert.equal(report.comparisons['schema-constrained'].filter(r => r.exactMatch).length, 3);
+  assert.match(readme, /Prompt-only matched 2 of 4 expected field sets and the constrained condition matched 3 of 4/);
+});
