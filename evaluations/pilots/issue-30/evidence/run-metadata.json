@@ -1,0 +1,48 @@
+{
+  "cli": "codex-cli 0.179.0",
+  "discoveryModel": "CLI default, not recorded by event stream",
+  "comparisonModel": "gpt-6-luna",
+  "comparisonReasoningEffort": "max",
+  "provider": "ChatGPT subscription login",
+  "preregisteredCommit": "090c95259d15f5764b7925d281e3089bde2d50e0",
+  "runs": {
+    "discovery": {
+      "usage": {
+        "input_tokens": 17531,
+        "cached_input_tokens": 8704,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 255,
+        "reasoning_output_tokens": 0
+      },
+      "toolItems": 0
+    },
+    "prompt-only": {
+      "usage": {
+        "input_tokens": 13449,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 324,
+        "reasoning_output_tokens": 70
+      },
+      "toolItems": 0,
+      "elapsedSeconds": 12
+    },
+    "schema-constrained": {
+      "usage": {
+        "input_tokens": 18496,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 236,
+        "reasoning_output_tokens": 49
+      },
+      "toolItems": 0,
+      "elapsedSeconds": 7
+    }
+  },
+  "limitations": [
+    "One turn per model condition, four development cases, no independent holdout.",
+    "Token counts are CLI usage, not monetary cost or subscription allowance.",
+    "Elapsed time includes CLI startup. No independent human semantic review yet.",
+    "No tools were observed in the event stream. No GitHub or production actions were requested by the pilot."
+  ]
+}

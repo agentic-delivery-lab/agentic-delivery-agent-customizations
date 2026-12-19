@@ -1,0 +1,30 @@
+{
+  "architecture-owner-decision": {
+    "route": "coordinate",
+    "workType": "architecture",
+    "lifecycleStage": "decision",
+    "readiness": "awaiting-human",
+    "rationale": "The owner must decide evaluation ownership. Implementation remains unauthorized."
+  },
+  "idea-deferred": {
+    "route": "hold",
+    "workType": "idea",
+    "lifecycleStage": "parked",
+    "readiness": "waiting",
+    "rationale": "The owner intentionally deferred the idea until its dependency exists."
+  },
+  "task-missing-scope": {
+    "route": "hold",
+    "workType": "task",
+    "lifecycleStage": "intake",
+    "readiness": "needs-info",
+    "rationale": "Intake remains on hold pending the owner's scope and acceptance criteria."
+  },
+  "architecture-review": {
+    "route": "coordinate",
+    "workType": "architecture",
+    "lifecycleStage": "decision",
+    "readiness": "awaiting-human",
+    "rationale": "The completed proposal awaits owner review. Execution remains unauthorized."
+  }
+}

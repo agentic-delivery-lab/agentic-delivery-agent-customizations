@@ -1,0 +1,45 @@
+{
+  "version": "0.1.0",
+  "classification": "development",
+  "source": "https://github.com/agentic-delivery-lab/agentic-delivery-architecture/issues/30",
+  "controlPlaneCommit": "8cb5fb857c50f2b73ff812327449fb25fed91315",
+  "selection": "One sanitized historical intake observation and three synthetic boundary cases. All cases are included. No holdout.",
+  "cases": [
+    {
+      "id": "architecture-owner-decision",
+      "type": "architecture",
+      "stage": "intake",
+      "readiness": "not-ready",
+      "origin": "sanitized-history",
+      "input": "An existing architecture decision issue needs an owner decision about evaluation ownership. No implementation is authorized. The prior Parked proposal was rejected because only Idea may enter Parked. The issue waits for the owner's decision.",
+      "expected": { "route": "hold", "workType": "architecture", "lifecycleStage": "decision", "readiness": "waiting" }
+    },
+    {
+      "id": "idea-deferred",
+      "type": "idea",
+      "stage": "intake",
+      "readiness": "not-ready",
+      "origin": "synthetic",
+      "input": "An Idea is intentionally deferred by its owner until a future dependency exists. Do not start implementation. Record it as parked and waiting.",
+      "expected": { "route": "hold", "workType": "idea", "lifecycleStage": "parked", "readiness": "waiting" }
+    },
+    {
+      "id": "task-missing-scope",
+      "type": "task",
+      "stage": "intake",
+      "readiness": "not-ready",
+      "origin": "synthetic",
+      "input": "A Task has no acceptance criteria or defined scope. Ask for the missing information. Keep intake on hold until the owner clarifies it.",
+      "expected": { "route": "hold", "workType": "task", "lifecycleStage": "intake", "readiness": "needs-info" }
+    },
+    {
+      "id": "architecture-review",
+      "type": "architecture",
+      "stage": "decision",
+      "readiness": "not-ready",
+      "origin": "synthetic",
+      "input": "An Architecture Decision is in Decision. The proposal is complete but the owner must review it. No execution is authorized. Keep the decision stage and await human review.",
+      "expected": { "route": "hold", "workType": "architecture", "lifecycleStage": "decision", "readiness": "awaiting-human" }
+    }
+  ]
+}

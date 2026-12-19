@@ -1,0 +1,23 @@
+### Alternatives
+
+- **Native guardrail:** Keep deterministic validation and route invalid proposals directly to human review. No additional model call.
+- **Context-aware schema:** Restrict lifecycle choices to transitions permitted for the current issue type and state. Retain deterministic validation.
+- **Validator-guided retry:** Allow one corrected proposal using the rejection reason, then hold for human review if still invalid.
+
+### Falsifiable hypothesis
+
+Context-aware lifecycle constraints reduce invalid first proposals compared with the native baseline without increasing semantically incorrect recommendations.
+
+### Fair comparison
+
+Replay the same representative, independently labeled cases across all alternatives, including Architecture and Idea issues. Hold model settings and input context constant. Compare first-pass validity, semantic correctness, human-review frequency, total model cost and latency. Preserve human approval before execution throughout.
+
+### Risks
+
+Schema and validator drift, valid but inappropriate lifecycle choices, increased retry cost, and unnecessary human-review workload.
+
+### Stop condition
+
+Predefine acceptance thresholds and a fixed evaluation sample. Retain the native baseline if alternatives fail to demonstrate meaningful improvement, exceed resource budgets, or degrade correctness. Immediately stop any approach that bypasses human approval.
+
+**Evidence status:** The observation establishes a validation failure and subsequent successful correction. It does not establish comparative effectiveness or efficiency.

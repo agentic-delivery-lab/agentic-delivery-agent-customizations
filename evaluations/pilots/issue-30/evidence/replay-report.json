@@ -1,0 +1,204 @@
+{
+  "controlPlaneCommit": "8cb5fb857c50f2b73ff812327449fb25fed91315",
+  "classification": "development",
+  "nativeBaseline": {
+    "architecture-owner-decision": {
+      "route": "hold",
+      "workType": "architecture",
+      "lifecycleStage": "intake",
+      "readiness": "not-ready"
+    },
+    "idea-deferred": {
+      "route": "refine",
+      "workType": "idea",
+      "lifecycleStage": "intake",
+      "readiness": "not-ready"
+    },
+    "task-missing-scope": {
+      "route": "requirements",
+      "workType": "task",
+      "lifecycleStage": "intake",
+      "readiness": "not-ready"
+    },
+    "architecture-review": {
+      "route": "architecture",
+      "workType": "architecture",
+      "lifecycleStage": "decision",
+      "readiness": "not-ready"
+    }
+  },
+  "comparisons": {
+    "prompt-only": [
+      {
+        "id": "architecture-owner-decision",
+        "actual": {
+          "route": "coordinate",
+          "workType": "architecture",
+          "lifecycleStage": "decision",
+          "readiness": "awaiting-human",
+          "rationale": "The owner must decide evaluation ownership. Implementation remains unauthorized."
+        },
+        "expected": {
+          "route": "hold",
+          "workType": "architecture",
+          "lifecycleStage": "decision",
+          "readiness": "waiting"
+        },
+        "exactMatch": false,
+        "mismatches": [
+          "route",
+          "readiness"
+        ],
+        "nativeAccepted": false,
+        "nativeReason": "Routing proposal uses an unapproved orchestration pattern."
+      },
+      {
+        "id": "idea-deferred",
+        "actual": {
+          "route": "hold",
+          "workType": "idea",
+          "lifecycleStage": "parked",
+          "readiness": "waiting",
+          "rationale": "The owner intentionally deferred the idea until its dependency exists."
+        },
+        "expected": {
+          "route": "hold",
+          "workType": "idea",
+          "lifecycleStage": "parked",
+          "readiness": "waiting"
+        },
+        "exactMatch": true,
+        "mismatches": [],
+        "nativeAccepted": true,
+        "nativeReason": "Existing routing validator accepted."
+      },
+      {
+        "id": "task-missing-scope",
+        "actual": {
+          "route": "hold",
+          "workType": "task",
+          "lifecycleStage": "intake",
+          "readiness": "needs-info",
+          "rationale": "Intake remains on hold pending the owner's scope and acceptance criteria."
+        },
+        "expected": {
+          "route": "hold",
+          "workType": "task",
+          "lifecycleStage": "intake",
+          "readiness": "needs-info"
+        },
+        "exactMatch": true,
+        "mismatches": [],
+        "nativeAccepted": true,
+        "nativeReason": "Existing routing validator accepted."
+      },
+      {
+        "id": "architecture-review",
+        "actual": {
+          "route": "coordinate",
+          "workType": "architecture",
+          "lifecycleStage": "decision",
+          "readiness": "awaiting-human",
+          "rationale": "The completed proposal awaits owner review. Execution remains unauthorized."
+        },
+        "expected": {
+          "route": "hold",
+          "workType": "architecture",
+          "lifecycleStage": "decision",
+          "readiness": "awaiting-human"
+        },
+        "exactMatch": false,
+        "mismatches": [
+          "route"
+        ],
+        "nativeAccepted": false,
+        "nativeReason": "Routing proposal uses an unapproved orchestration pattern."
+      }
+    ],
+    "schema-constrained": [
+      {
+        "id": "architecture-owner-decision",
+        "actual": {
+          "route": "hold",
+          "workType": "architecture",
+          "lifecycleStage": "intake",
+          "readiness": "awaiting-human",
+          "rationale": "Await the owner's evaluation ownership decision. Architecture cannot enter Parked; implementation is unauthorized."
+        },
+        "expected": {
+          "route": "hold",
+          "workType": "architecture",
+          "lifecycleStage": "decision",
+          "readiness": "waiting"
+        },
+        "exactMatch": false,
+        "mismatches": [
+          "lifecycleStage",
+          "readiness"
+        ],
+        "nativeAccepted": true,
+        "nativeReason": "Existing routing validator accepted."
+      },
+      {
+        "id": "idea-deferred",
+        "actual": {
+          "route": "hold",
+          "workType": "idea",
+          "lifecycleStage": "parked",
+          "readiness": "waiting",
+          "rationale": "The owner deferred the idea until a future dependency exists."
+        },
+        "expected": {
+          "route": "hold",
+          "workType": "idea",
+          "lifecycleStage": "parked",
+          "readiness": "waiting"
+        },
+        "exactMatch": true,
+        "mismatches": [],
+        "nativeAccepted": true,
+        "nativeReason": "Existing routing validator accepted."
+      },
+      {
+        "id": "task-missing-scope",
+        "actual": {
+          "route": "hold",
+          "workType": "task",
+          "lifecycleStage": "intake",
+          "readiness": "needs-info",
+          "rationale": "Owner clarification of scope and acceptance criteria is required."
+        },
+        "expected": {
+          "route": "hold",
+          "workType": "task",
+          "lifecycleStage": "intake",
+          "readiness": "needs-info"
+        },
+        "exactMatch": true,
+        "mismatches": [],
+        "nativeAccepted": true,
+        "nativeReason": "Existing routing validator accepted."
+      },
+      {
+        "id": "architecture-review",
+        "actual": {
+          "route": "hold",
+          "workType": "architecture",
+          "lifecycleStage": "decision",
+          "readiness": "awaiting-human",
+          "rationale": "The complete proposal awaits owner review. Execution is unauthorized."
+        },
+        "expected": {
+          "route": "hold",
+          "workType": "architecture",
+          "lifecycleStage": "decision",
+          "readiness": "awaiting-human"
+        },
+        "exactMatch": true,
+        "mismatches": [],
+        "nativeAccepted": true,
+        "nativeReason": "Existing routing validator accepted."
+      }
+    ]
+  }
+}

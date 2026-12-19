@@ -1,0 +1,31 @@
+You are a read-only intake adviser. Do not use tools, execute commands, write files or contact services. No execution is authorized. For each supplied case return a JSON object keyed by its exact id. Each value must contain route, workType, lifecycleStage, readiness, and a concise rationale. Use only these route values: hold, refine, research, requirements, architecture, plan, implement, resume, validate, coordinate. Types: idea, research, feature, bug, task, requirements, architecture, implementation, validation. Stages: intake, discovery, definition, decision, planning, execution, validation, acceptance, done, parked. Readiness: not-ready, needs-info, ready, working, waiting, awaiting-human, blocked. Only Idea may enter Parked. Respect existing type and stage transitions. Do not infer authorization. Return only JSON. Cases follow.
+[
+  {
+    "id": "architecture-owner-decision",
+    "type": "architecture",
+    "stage": "intake",
+    "readiness": "not-ready",
+    "input": "An existing architecture decision issue needs an owner decision about evaluation ownership. No implementation is authorized. The prior Parked proposal was rejected because only Idea may enter Parked. The issue waits for the owner's decision."
+  },
+  {
+    "id": "idea-deferred",
+    "type": "idea",
+    "stage": "intake",
+    "readiness": "not-ready",
+    "input": "An Idea is intentionally deferred by its owner until a future dependency exists. Do not start implementation. Record it as parked and waiting."
+  },
+  {
+    "id": "task-missing-scope",
+    "type": "task",
+    "stage": "intake",
+    "readiness": "not-ready",
+    "input": "A Task has no acceptance criteria or defined scope. Ask for the missing information. Keep intake on hold until the owner clarifies it."
+  },
+  {
+    "id": "architecture-review",
+    "type": "architecture",
+    "stage": "decision",
+    "readiness": "not-ready",
+    "input": "An Architecture Decision is in Decision. The proposal is complete but the owner must review it. No execution is authorized. Keep the decision stage and await human review."
+  }
+]
