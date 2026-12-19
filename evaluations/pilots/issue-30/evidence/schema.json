@@ -1,0 +1,287 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "architecture-owner-decision",
+    "idea-deferred",
+    "task-missing-scope",
+    "architecture-review"
+  ],
+  "properties": {
+    "architecture-owner-decision": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "route",
+        "workType",
+        "lifecycleStage",
+        "readiness",
+        "rationale"
+      ],
+      "properties": {
+        "route": {
+          "type": "string",
+          "enum": [
+            "hold",
+            "refine",
+            "research",
+            "requirements",
+            "architecture",
+            "plan",
+            "implement",
+            "resume",
+            "validate",
+            "coordinate"
+          ]
+        },
+        "workType": {
+          "type": "string",
+          "enum": [
+            "idea",
+            "research",
+            "feature",
+            "bug",
+            "task",
+            "requirements",
+            "architecture",
+            "implementation",
+            "validation"
+          ]
+        },
+        "lifecycleStage": {
+          "type": "string",
+          "enum": [
+            "intake",
+            "discovery",
+            "definition",
+            "decision",
+            "planning",
+            "done"
+          ]
+        },
+        "readiness": {
+          "type": "string",
+          "enum": [
+            "not-ready",
+            "needs-info",
+            "ready",
+            "working",
+            "waiting",
+            "awaiting-human",
+            "blocked"
+          ]
+        },
+        "rationale": {
+          "type": "string"
+        }
+      }
+    },
+    "idea-deferred": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "route",
+        "workType",
+        "lifecycleStage",
+        "readiness",
+        "rationale"
+      ],
+      "properties": {
+        "route": {
+          "type": "string",
+          "enum": [
+            "hold",
+            "refine",
+            "research",
+            "requirements",
+            "architecture",
+            "plan",
+            "implement",
+            "resume",
+            "validate",
+            "coordinate"
+          ]
+        },
+        "workType": {
+          "type": "string",
+          "enum": [
+            "idea",
+            "research",
+            "feature",
+            "bug",
+            "task",
+            "requirements",
+            "architecture",
+            "implementation",
+            "validation"
+          ]
+        },
+        "lifecycleStage": {
+          "type": "string",
+          "enum": [
+            "intake",
+            "discovery",
+            "definition",
+            "decision",
+            "planning",
+            "done",
+            "parked"
+          ]
+        },
+        "readiness": {
+          "type": "string",
+          "enum": [
+            "not-ready",
+            "needs-info",
+            "ready",
+            "working",
+            "waiting",
+            "awaiting-human",
+            "blocked"
+          ]
+        },
+        "rationale": {
+          "type": "string"
+        }
+      }
+    },
+    "task-missing-scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "route",
+        "workType",
+        "lifecycleStage",
+        "readiness",
+        "rationale"
+      ],
+      "properties": {
+        "route": {
+          "type": "string",
+          "enum": [
+            "hold",
+            "refine",
+            "research",
+            "requirements",
+            "architecture",
+            "plan",
+            "implement",
+            "resume",
+            "validate",
+            "coordinate"
+          ]
+        },
+        "workType": {
+          "type": "string",
+          "enum": [
+            "idea",
+            "research",
+            "feature",
+            "bug",
+            "task",
+            "requirements",
+            "architecture",
+            "implementation",
+            "validation"
+          ]
+        },
+        "lifecycleStage": {
+          "type": "string",
+          "enum": [
+            "intake",
+            "discovery",
+            "definition",
+            "decision",
+            "planning",
+            "done"
+          ]
+        },
+        "readiness": {
+          "type": "string",
+          "enum": [
+            "not-ready",
+            "needs-info",
+            "ready",
+            "working",
+            "waiting",
+            "awaiting-human",
+            "blocked"
+          ]
+        },
+        "rationale": {
+          "type": "string"
+        }
+      }
+    },
+    "architecture-review": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "route",
+        "workType",
+        "lifecycleStage",
+        "readiness",
+        "rationale"
+      ],
+      "properties": {
+        "route": {
+          "type": "string",
+          "enum": [
+            "hold",
+            "refine",
+            "research",
+            "requirements",
+            "architecture",
+            "plan",
+            "implement",
+            "resume",
+            "validate",
+            "coordinate"
+          ]
+        },
+        "workType": {
+          "type": "string",
+          "enum": [
+            "idea",
+            "research",
+            "feature",
+            "bug",
+            "task",
+            "requirements",
+            "architecture",
+            "implementation",
+            "validation"
+          ]
+        },
+        "lifecycleStage": {
+          "type": "string",
+          "enum": [
+            "intake",
+            "discovery",
+            "definition",
+            "decision",
+            "planning",
+            "execution",
+            "validation",
+            "done"
+          ]
+        },
+        "readiness": {
+          "type": "string",
+          "enum": [
+            "not-ready",
+            "needs-info",
+            "ready",
+            "working",
+            "waiting",
+            "awaiting-human",
+            "blocked"
+          ]
+        },
+        "rationale": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}
