@@ -9,7 +9,7 @@ export function privateInputs(value) {
   const ids = new Set();
   return value.map(c => {
     if (!c || Object.keys(c).some(k => !['id','type','stage','readiness','input'].includes(k))
-      || !/^[a-z0-9-]+$/.test(c.id) || ids.has(c.id)
+      || typeof c.id !== 'string' || !/^[a-z0-9-]+$/.test(c.id) || ids.has(c.id)
       || ['type','stage','readiness','input'].some(k => typeof c[k] !== 'string' || !c[k].trim()))
       throw new Error('Invalid case; include only id, type, stage, readiness and input');
     ids.add(c.id);

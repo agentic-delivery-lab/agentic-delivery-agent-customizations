@@ -8,4 +8,6 @@ test('accepts only model-visible inputs', () => {
   assert.throws(() => privateInputs([{ ...example, expected:{ route:'hold' } }]));
   assert.throws(() => privateInputs([example, example]));
   assert.throws(() => privateInputs([]));
+  assert.throws(() => privateInputs([{ ...example, id: undefined }]));
+  assert.throws(() => privateInputs([{ ...example, id: 1 }]));
 });
