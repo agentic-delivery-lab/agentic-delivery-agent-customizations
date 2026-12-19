@@ -1,4 +1,5 @@
 import { fileURLToPath } from 'node:url';
+import { execFileSync } from 'node:child_process';
 import path from 'node:path';
 
 export const sourceIssue = 'https://github.com/agentic-delivery-lab/agentic-delivery-architecture/issues/30';
@@ -51,6 +52,32 @@ export function prepareProposal({ evidence, decision, previous = [] }) {
   };
 }
 
+// Read only the owner's persisted review marker. Never write to GitHub.
+export function findExistingDraft(comments) {
+  if (!Array.isArray(comments)) throw new Error('Invalid comments');
+  const matches = [];
+  for (const comment of comments) {
+    if (!['OWNER','MEMBER'].includes(comment.author_association) || typeof comment.body !== 'string') continue;
+    const markers = [...comment.body.matchAll(/<!-- intake-review-draft:v1 (.+?) -->/g)];
+    for (const marker of markers) {
+      const draft = JSON.parse(marker[1]);
+      if (draft.key !== proposalKey || draft.sourceIssue !== sourceIssue) continue;
+      if (!Number.isSafeInteger(comment.id) || comment.id < 1) throw new Error('Invalid comment identity');
+      matches.push({ commentId:comment.id, draft });
+    }
+  }
+  if (matches.length > 1) throw new Error('Multiple persisted drafts require owner review');
+  return matches;
+}
+
+export function readExistingDraft() {
+  const pages = JSON.parse(execFileSync('gh', ['api','--paginate','--slurp',
+    'repos/agentic-delivery-lab/agentic-delivery-architecture/issues/30/comments'],
+    { encoding:'utf8', timeout:30000, maxBuffer:16 * 1024 * 1024, stdio:['ignore','pipe','pipe'] }));
+  if (!Array.isArray(pages) || pages.some(page => !Array.isArray(page))) throw new Error('Invalid response');
+  return findExistingDraft(pages.flat());
+}
+
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   try {
     let text = '';
@@ -59,7 +86,16 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
       if (text.length > 65536) throw new Error('Input too large');
     }
     const input = JSON.parse(text);
-    process.stdout.write(JSON.stringify(prepareProposal(input), null, 2) + '\n');
+    const args = process.argv.slice(2);
+    if (args.length && (args.length !== 1 || args[0] !== '--from-github')) throw new Error('Invalid arguments');
+    if (args[0] === '--from-github') {
+      if (input.previous !== undefined) throw new Error('Previous drafts are loaded from GitHub');
+      const existing = readExistingDraft();
+      const proposal = prepareProposal({ ...input, previous:existing.map(x => x.draft) });
+      process.stdout.write(JSON.stringify({ ...proposal, existingCommentId:existing[0]?.commentId ?? null }, null, 2) + '\n');
+    } else {
+      process.stdout.write(JSON.stringify(prepareProposal(input), null, 2) + '\n');
+    }
   } catch {
     console.error('Invalid proposal input.');
     process.exitCode = 1;
