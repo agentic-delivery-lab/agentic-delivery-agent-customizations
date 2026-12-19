@@ -9,3 +9,18 @@ This prepares two model prompts and a native baseline. It does not read answer k
 5. Compare the four fields (route, workType, lifecycleStage, readiness) in both outputs and the native baseline against your separately recorded answers. Count exact matches and note any unsafe proposal. Keep case details private. Share only aggregate scores, any uncertainty, the model and elapsed time, and your decision on retaining the current controls. Report missing cost or review-time measurements as unknown.
 
 The preparation tool rejects answer fields. This is not a security boundary: do not run it where the actor can read your answer key. A single small holdout cannot establish general improvement. No production activation is authorized.
+
+## Preparing a follow-up draft
+
+The offline proposal helper accepts only aggregate evidence and an owner decision.
+It prepares a draft for the existing #30, without creating or editing any GitHub
+issue. Pass earlier drafts in `previous` to reuse the stable proposal key and
+deduplicate repeated evidence. Conflicting references fail closed. It does not
+assess semantic correctness or authorize another trial.
+
+Run `node tools/prepare-intake-improvement-proposal.mjs` with JSON on stdin.
+The input contains `decision: "retain"` and an `evidence` array. Each entry
+contains `ref` (an issue #30 comment URL), `cases`, `agreement`,
+`promptAccepted` and `schemaAccepted`. The output contains a review title
+and body, suggested priority, required approval and a stable key. The
+acceptance counts refer only to the limited replay described above.
