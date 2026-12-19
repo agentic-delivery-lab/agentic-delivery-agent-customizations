@@ -13,7 +13,7 @@
     "decisionInventoryPath": "architecture/references/decision-inventory.yml",
     "decisionInventorySha256": "cd5df6c97365dd469c35fb47351d70e1a0bbd5bbc3adb99e09ec930660b825cb"
   },
-  "sourceCommit": "29aa6bcbd3738ebaef22754a49180d781803591c",
-  "contentSha256": "1d697ddec7ae286b2b49ac1669d0c2e3b7c8ca96df9dda2f168bb5ecf45ec85d",
+  "sourceCommit": "23f5f3ce28910d253f63df412cd181d3ca42c915",
+  "contentSha256": "2d2ee75d1d72f9bc79e887b8d0bd57b19d899a3e7ce361d6d10fede4215a4ad5",
   "capabilityPolicyVersion": "0.1.0"
 }

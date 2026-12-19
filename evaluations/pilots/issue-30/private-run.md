@@ -24,3 +24,8 @@ contains `ref` (an issue #30 comment URL), `cases`, `agreement`,
 `promptAccepted` and `schemaAccepted`. The output contains a review title
 and body, suggested priority, required approval and a stable key. The
 acceptance counts refer only to the limited replay described above.
+
+Use `--from-github` to read the existing draft marker on #30 automatically
+with the authenticated GitHub CLI. This read-only mode rejects ambiguous
+markers and returns the existing comment ID. It never writes to GitHub.
+Do not pass `previous` in this mode.
